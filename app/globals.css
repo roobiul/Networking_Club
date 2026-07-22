@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream base + warm charcoal text — pairs with the orange brand. */
+    --background: 252 247 241; /* #FCF7F1 — warm cream */
+    --foreground: 20 18 14; /* #14120E — warm charcoal */
+    --card: 255 252 247; /* #FFFCF7 — warm white card on cream bg */
+    --card-foreground: 20 18 14;
+    --primary: 255 107 0; /* #FF6B00 */
+    --primary-foreground: 255 255 255;
+    --secondary: 244 235 224; /* #F4EBE0 — soft sand */
+    --secondary-foreground: 20 18 14;
+    --muted: 244 235 224;
+    --muted-foreground: 92 75 60; /* warm slate-brown, AA on cream */
+    --accent: 255 107 0;
+    --accent-foreground: 255 255 255;
+    --destructive: 192 50 50;
+    --destructive-foreground: 255 255 255;
+    --border: 228 213 195; /* cream border, visible on cream bg */
+    --input: 228 213 195;
+    --ring: 255 107 0;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 13 17 23; /* #0D1117 */
+    --foreground: 248 250 252;
+    --card: 23 28 36;
+    --card-foreground: 248 250 252;
+    --primary: 255 107 0;
+    --primary-foreground: 255 255 255;
+    --secondary: 30 41 59;
+    --secondary-foreground: 248 250 252;
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --accent: 255 138 61;
+    --accent-foreground: 248 250 252;
+    --destructive: 220 38 38;
+    --destructive-foreground: 255 255 255;
+    --border: 30 41 59;
+    --input: 30 41 59;
+    --ring: 255 107 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: rgba(255, 107, 0, 0.25);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl border;
+    background-color: rgba(13, 17, 23, 0.45);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .dark .glass {
+    background-color: rgba(13, 17, 23, 0.4);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html:not(.dark) .glass {
+    background-color: rgba(255, 252, 247, 0.72);
+    border-color: rgba(20, 18, 14, 0.1);
+    box-shadow: 0 8px 32px rgba(20, 18, 14, 0.06);
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl border;
+    background-color: rgba(13, 17, 23, 0.55);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html:not(.dark) .glass-strong {
+    background-color: rgba(255, 252, 247, 0.88);
+    border-color: rgba(20, 18, 14, 0.12);
+    box-shadow: 0 10px 36px rgba(20, 18, 14, 0.08);
+  }
+
+  .text-gradient-orange {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #ff6b00 0%, #ff8a3d 60%, #ffb066 100%);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all duration-300;
+    background-image: linear-gradient(135deg, #ff6b00 0%, #ff8a3d 100%);
+    box-shadow: 0 8px 24px rgba(255, 107, 0, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(255, 107, 0, 0.5);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 font-medium transition-all duration-300 backdrop-blur-md;
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgb(var(--foreground));
+  }
+
+  html:not(.dark) .btn-secondary {
+    border-color: rgba(20, 18, 14, 0.18);
+    background-color: rgba(255, 252, 247, 0.65);
+    color: rgb(20 18 14);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 107, 0, 0.5);
+    background-color: rgba(255, 107, 0, 0.08);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 font-medium transition-all duration-300 backdrop-blur-md;
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgb(var(--foreground));
+  }
+
+  html:not(.dark) .btn-ghost {
+    border-color: rgba(20, 18, 14, 0.18);
+    color: rgb(20 18 14);
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(255, 107, 0, 0.5);
+    background-color: rgba(255, 107, 0, 0.08);
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .heading {
+    @apply font-display text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl;
+    color: rgb(var(--foreground));
+    letter-spacing: -0.02em;
+  }
+
+  .subheading {
+    @apply text-base md:text-lg;
+    color: rgb(var(--muted-foreground));
+    line-height: 1.65;
+  }
+
+  /* Premium day-mode card with soft warm shadow + cream surface */
+  .surface-card {
+    @apply rounded-2xl;
+    background-color: rgb(255 252 247);
+    border: 1px solid rgb(228 213 195);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 1px 2px rgba(20, 18, 14, 0.04),
+      0 8px 24px -8px rgba(20, 18, 14, 0.08);
+  }
+
+  .dark .surface-card {
+    background-color: rgba(23, 28, 36, 0.6);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Section backgrounds — alternating tones for rhythm */
+  .surface-warm {
+    background-color: rgb(252 247 241); /* default cream */
+  }
+
+  .surface-alt {
+    background-color: rgb(255 250 244); /* near-white cream */
+  }
+
+  .surface-deep {
+    background:
+      linear-gradient(180deg, rgb(252 247 241) 0%, rgb(248 239 228) 100%);
+  }
+
+  .dark .surface-warm,
+  .dark .surface-alt {
+    background-color: rgb(13 17 23);
+  }
+
+  .dark .surface-deep {
+    background: linear-gradient(180deg, rgb(13 17 23) 0%, rgb(17 22 30) 100%);
+  }
+
+  /* Eyebrow chip — bolder, more saturated for day mode */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em];
+    background-color: rgba(255, 107, 0, 0.12);
+    color: rgb(193 81 0); /* darker orange for AA contrast on cream */
+    border: 1px solid rgba(255, 107, 0, 0.25);
+  }
+
+  .dark .eyebrow {
+    background-color: rgba(255, 107, 0, 0.12);
+    color: rgb(255 138 61);
+    border-color: rgba(255, 107, 0, 0.25);
+  }
+
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+
+  html:not(.dark) .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 24px 60px -16px rgba(255, 107, 0, 0.25),
+      0 8px 24px -8px rgba(20, 18, 14, 0.1);
+    border-color: rgba(255, 107, 0, 0.35);
+  }
+
+  .dark .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(255, 107, 0, 0.2);
+  }
+
+  /* Decorative circuit pattern */
+  .circuit-bg {
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(255, 107, 0, 0.14) 0%, transparent 55%),
+      radial-gradient(circle at 75% 75%, rgba(255, 138, 61, 0.1) 0%, transparent 55%);
+  }
+
+  .dark .circuit-bg {
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(255, 107, 0, 0.08) 0%, transparent 55%),
+      radial-gradient(circle at 75% 75%, rgba(255, 138, 61, 0.06) 0%, transparent 55%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Skip link */
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-20 rounded-md bg-brand-orange px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
